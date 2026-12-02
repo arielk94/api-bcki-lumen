@@ -1499,6 +1499,297 @@ class ClosingWeeklyController extends Controller
                         throw new \Exception($e->getMessage());
                     }
                 }
+            } elseif ($id_qc_from == 'F250711004') {
+                // Form SPK Tambahan 4 (dgn pembayaran 20% lalu 80%)
+                if ($closing_total_qc >= $trans_total_qc && $closing_total_qc > 0) {
+                    try {
+
+                        $opname_hdr = DB::connection('sqlSrvBCKI')
+                        ->table('qc_opname')
+                        ->whereDate('tr_date', $closed_date)
+                        ->where('spk_id', trim($request->spk_id))
+                        ->where('qc_trans_id', trim($request->qc_trans_id))
+                        ->first();
+
+                        if ($opname_hdr) {
+                            $transId = $opname_hdr->tr_id;
+                        } else {
+                        $transId = $this->generateID($request);
+                            DB::connection('sqlSrvBCKI')
+                            ->table('qc_opname')
+                            ->insert([
+                                'tr_id' => $transId,
+                                'spk_id' => trim($request->spk_id),
+                                'qc_trans_id' => trim($request->qc_trans_id),
+                                'tr_date' => now(),
+                                'description' => $request->description ? $request->description : ' ',
+                                'dt_created' => now(),
+                                'created_by' => $request->user_id2 ? $request->user_id2 : ' ',
+                                'closed_date' => $closed_date
+                            ]);
+                        }
+
+                        $total_original = 0;
+                        $last_percent = 0;
+
+                        foreach ($request->commodities as $com) {
+                            $com = (object) $com;
+
+                            if ($com->com_id == $request->com_id) {
+                                // $total_original = ($com->percent - $last_percent) * $request->amt;
+                                $total_original = $com->percent * $request->amt;
+                                break;
+                            }
+
+                            // $last_percent = $com->percent;
+                        }                        
+
+                        if ((int) $request->com_id != 8) { 
+
+                            if ($closing_total_qc >= $trans_total_qc && $closing_total_qc > 0) {
+                                $amt = 1 * $total_original;
+                                $amt_retensi = 0;
+                                $total_final = $amt - $amt_retensi;
+
+                                $qc_opname_dtl = DB::connection('sqlSrvBCKI')
+                                ->table('qc_opname_dtl')
+                                ->where('spk_id', $request->spk_id)
+                                ->where('qc_trans_id', $request->qc_trans_id)
+                                ->where('com_id', $request->com_id)
+                                ->where('type', 3)
+                                ->first();
+
+                                if (!$qc_opname_dtl) {
+
+                                    $item_num = DB::connection("sqlSrvBCKI")
+                                                ->table('qc_opname_dtl')
+                                                ->select('item_num')
+                                                ->where('tr_id', $transId)
+                                                ->where('spk_id', $request->spk_id)
+                                                ->where('qc_trans_id', $request->qc_trans_id)
+                                                ->max('item_num');
+
+                                    DB::connection('sqlSrvBCKI')
+                                    ->table('qc_opname_dtl')
+                                    ->insert([
+                                        'tr_id' => $transId,
+                                        'spk_id' => trim($request->spk_id),
+                                        'qc_trans_id' => trim($request->qc_trans_id),
+                                        'item_num' => $item_num + 1,
+                                        'com_id' => $request->com_id,
+                                        'type' => 3,
+                                        'description' => 'Sudah di periksa oleh QC',
+                                        'amt' => $amt,
+                                        'amt_retensi' => $amt_retensi,
+                                        'amt_final' => $total_final,
+                                        'dt_created' => now(),
+                                        'created_by' => $request->user_id2 ? $request->user_id2 : ''
+                                    ]);
+                                }
+                            }
+
+                            $this->updateOpnameHdr($transId, trim($request->spk_id), trim($request->qc_trans_id), $request);
+                        }
+                        
+                    }
+                    catch (\Exception $e) {
+                        throw new \Exception($e->getMessage());
+                    }
+                }
+            } elseif ($id_qc_from == 'F250711005') {
+                // Form SPK Tambahan 4 (dgn pembayaran 30% lalu 70%)
+                if ($closing_total_qc >= $trans_total_qc && $closing_total_qc > 0) {
+                    try {
+
+                        $opname_hdr = DB::connection('sqlSrvBCKI')
+                        ->table('qc_opname')
+                        ->whereDate('tr_date', $closed_date)
+                        ->where('spk_id', trim($request->spk_id))
+                        ->where('qc_trans_id', trim($request->qc_trans_id))
+                        ->first();
+
+                        if ($opname_hdr) {
+                            $transId = $opname_hdr->tr_id;
+                        } else {
+                        $transId = $this->generateID($request);
+                            DB::connection('sqlSrvBCKI')
+                            ->table('qc_opname')
+                            ->insert([
+                                'tr_id' => $transId,
+                                'spk_id' => trim($request->spk_id),
+                                'qc_trans_id' => trim($request->qc_trans_id),
+                                'tr_date' => now(),
+                                'description' => $request->description ? $request->description : ' ',
+                                'dt_created' => now(),
+                                'created_by' => $request->user_id2 ? $request->user_id2 : ' ',
+                                'closed_date' => $closed_date
+                            ]);
+                        }
+
+                        $total_original = 0;
+                        $last_percent = 0;
+
+                        foreach ($request->commodities as $com) {
+                            $com = (object) $com;
+
+                            if ($com->com_id == $request->com_id) {
+                                // $total_original = ($com->percent - $last_percent) * $request->amt;
+                                $total_original = $com->percent * $request->amt;
+                                break;
+                            }
+
+                            // $last_percent = $com->percent;
+                        }                        
+
+                        if ((int) $request->com_id != 8) { 
+
+                            if ($closing_total_qc >= $trans_total_qc && $closing_total_qc > 0) {
+                                $amt = 1 * $total_original;
+                                $amt_retensi = 0;
+                                $total_final = $amt - $amt_retensi;
+
+                                $qc_opname_dtl = DB::connection('sqlSrvBCKI')
+                                ->table('qc_opname_dtl')
+                                ->where('spk_id', $request->spk_id)
+                                ->where('qc_trans_id', $request->qc_trans_id)
+                                ->where('com_id', $request->com_id)
+                                ->where('type', 3)
+                                ->first();
+
+                                if (!$qc_opname_dtl) {
+
+                                    $item_num = DB::connection("sqlSrvBCKI")
+                                                ->table('qc_opname_dtl')
+                                                ->select('item_num')
+                                                ->where('tr_id', $transId)
+                                                ->where('spk_id', $request->spk_id)
+                                                ->where('qc_trans_id', $request->qc_trans_id)
+                                                ->max('item_num');
+
+                                    DB::connection('sqlSrvBCKI')
+                                    ->table('qc_opname_dtl')
+                                    ->insert([
+                                        'tr_id' => $transId,
+                                        'spk_id' => trim($request->spk_id),
+                                        'qc_trans_id' => trim($request->qc_trans_id),
+                                        'item_num' => $item_num + 1,
+                                        'com_id' => $request->com_id,
+                                        'type' => 3,
+                                        'description' => 'Sudah di periksa oleh QC',
+                                        'amt' => $amt,
+                                        'amt_retensi' => $amt_retensi,
+                                        'amt_final' => $total_final,
+                                        'dt_created' => now(),
+                                        'created_by' => $request->user_id2 ? $request->user_id2 : ''
+                                    ]);
+                                }
+                            }
+
+                            $this->updateOpnameHdr($transId, trim($request->spk_id), trim($request->qc_trans_id), $request);
+                        }
+                        
+                    }
+                    catch (\Exception $e) {
+                        throw new \Exception($e->getMessage());
+                    }
+                }
+            } else {
+                // Form SPK Tambahan 4 (dgn pembayaran 30% lalu 70%)
+                if ($closing_total_qc >= $trans_total_qc && $closing_total_qc > 0) {
+                    try {
+
+                        $opname_hdr = DB::connection('sqlSrvBCKI')
+                        ->table('qc_opname')
+                        ->whereDate('tr_date', $closed_date)
+                        ->where('spk_id', trim($request->spk_id))
+                        ->where('qc_trans_id', trim($request->qc_trans_id))
+                        ->first();
+
+                        if ($opname_hdr) {
+                            $transId = $opname_hdr->tr_id;
+                        } else {
+                        $transId = $this->generateID($request);
+                            DB::connection('sqlSrvBCKI')
+                            ->table('qc_opname')
+                            ->insert([
+                                'tr_id' => $transId,
+                                'spk_id' => trim($request->spk_id),
+                                'qc_trans_id' => trim($request->qc_trans_id),
+                                'tr_date' => now(),
+                                'description' => $request->description ? $request->description : ' ',
+                                'dt_created' => now(),
+                                'created_by' => $request->user_id2 ? $request->user_id2 : ' ',
+                                'closed_date' => $closed_date
+                            ]);
+                        }
+
+                        $total_original = 0;
+                        $last_percent = 0;
+
+                        foreach ($request->commodities as $com) {
+                            $com = (object) $com;
+
+                            if ($com->com_id == $request->com_id) {
+                                // $total_original = ($com->percent - $last_percent) * $request->amt;
+                                $total_original = $com->percent * $request->amt;
+                                break;
+                            }
+
+                            // $last_percent = $com->percent;
+                        }                        
+
+                        if ((int) $request->com_id != 8) { 
+
+                            if ($closing_total_qc >= $trans_total_qc && $closing_total_qc > 0) {
+                                $amt = 1 * $total_original;
+                                $amt_retensi = 0;
+                                $total_final = $amt - $amt_retensi;
+
+                                $qc_opname_dtl = DB::connection('sqlSrvBCKI')
+                                ->table('qc_opname_dtl')
+                                ->where('spk_id', $request->spk_id)
+                                ->where('qc_trans_id', $request->qc_trans_id)
+                                ->where('com_id', $request->com_id)
+                                ->where('type', 3)
+                                ->first();
+
+                                if (!$qc_opname_dtl) {
+
+                                    $item_num = DB::connection("sqlSrvBCKI")
+                                                ->table('qc_opname_dtl')
+                                                ->select('item_num')
+                                                ->where('tr_id', $transId)
+                                                ->where('spk_id', $request->spk_id)
+                                                ->where('qc_trans_id', $request->qc_trans_id)
+                                                ->max('item_num');
+
+                                    DB::connection('sqlSrvBCKI')
+                                    ->table('qc_opname_dtl')
+                                    ->insert([
+                                        'tr_id' => $transId,
+                                        'spk_id' => trim($request->spk_id),
+                                        'qc_trans_id' => trim($request->qc_trans_id),
+                                        'item_num' => $item_num + 1,
+                                        'com_id' => $request->com_id,
+                                        'type' => 3,
+                                        'description' => 'Sudah di periksa oleh QC',
+                                        'amt' => $amt,
+                                        'amt_retensi' => $amt_retensi,
+                                        'amt_final' => $total_final,
+                                        'dt_created' => now(),
+                                        'created_by' => $request->user_id2 ? $request->user_id2 : ''
+                                    ]);
+                                }
+                            }
+
+                            $this->updateOpnameHdr($transId, trim($request->spk_id), trim($request->qc_trans_id), $request);
+                        }
+                        
+                    }
+                    catch (\Exception $e) {
+                        throw new \Exception($e->getMessage());
+                    }
+                }
             }
         } else {
             if (($closing_total_checked >= $trans_total_checked && $closing_total_checked > 0) || ($closing_total_qc >= $trans_total_qc && $closing_total_qc > 0)) {
