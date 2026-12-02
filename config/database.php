@@ -35,11 +35,11 @@ return [
 
         'sqlsrv' => [
             'driver' => 'sqlsrv',
-            'host' => env('DB_HOST_BCKI', 'localhost'),
-            'port' => env('DB_PORT_BCKI', '1433'),
-            'database' => env('DB_DATABASE_BCKI', 'forge'),
-            'username' => env('DB_USERNAME_BCKI', 'forge'),
-            'password' => env('DB_PASSWORD_BCKI', ''),
+            'host' => env('DB_HOST', 'localhost'),
+            'port' => env('DB_PORT', '1433'),
+            'database' => env('DB_DATABASE', 'forge'),
+            'username' => env('DB_USERNAME', 'forge'),
+            'password' => env('DB_PASSWORD', ''),
             'charset' => 'utf8',
             'prefix' => '',
             'prefix_indexes' => true,
