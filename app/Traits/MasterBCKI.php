@@ -5,7 +5,7 @@ namespace App\Traits;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
-trait MasterFPI
+trait MasterBCKI
 {
 
     public function getVendor($id)

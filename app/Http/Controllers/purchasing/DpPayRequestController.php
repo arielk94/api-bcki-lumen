@@ -8,14 +8,14 @@ use Carbon\Carbon;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use App\Traits\MasterFPI;
+use App\Traits\MasterBCKI;
 use App\Services\PerhitunganIncludeService;
 use Illuminate\Http\ResponseTrait;
 use App\Services\AccountingService;
 
 class DpPayRequestController extends Controller
 {
-    use MasterFPI;
+    use MasterBCKI;
     use ResponseTrait;
 
     protected $ServiceInclude;

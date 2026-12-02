@@ -649,7 +649,7 @@ class TelemarketingController extends Controller
                     $extension = $file->getClientOriginalExtension();
                     $originalName = $file->getClientOriginalName();
                     $filename = Str::random(40) . '.' . $extension;
-                    $path = 'fpis/telemarketing-file';
+                    $path = 'bckis/telemarketing-file';
 
                     Storage::disk('public')->put("$path/$filename", file_get_contents($file));
                     

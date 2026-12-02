@@ -1530,7 +1530,7 @@ class masterController extends Controller
             // Proses gambar
             $image = $request->file('img_cluster');
             if ($image) {
-                $directory = 'fpis/'; // Direktori penyimpanan
+                $directory = 'bckis/'; // Direktori penyimpanan
 
                 $filename = Str::random(40) . '.jpg'; // Nama file original (100% kualitas)
                 $filename2 = Str::random(40) . '.jpg'; // Nama file hasil compress
@@ -1759,7 +1759,7 @@ class masterController extends Controller
                 // Proses gambar
                 $image = $request->file('img_cluster');
                 if ($image) {
-                    $directory = 'fpis/'; // Direktori penyimpanan
+                    $directory = 'bckis/'; // Direktori penyimpanan
                     // Generate nama file
                     $filename = Str::random(40) . '.jpg'; // Generate nama file
                     $filename2 = Str::random(40) . '.jpg'; // Generate nama file
@@ -1792,7 +1792,7 @@ class masterController extends Controller
                     if ($site->img_cluster_tmb) {
                         Storage::disk('public')->delete($site->img_cluster_tmb);
                     }
-                    // Simpan gambar ke penyimpanan (storage/public/fpis/)
+                    // Simpan gambar ke penyimpanan (storage/public/bckis/)
                     Storage::disk('public')->put($path, $medium->__toString());
                     Storage::disk('public')->put($path2, $medium2->__toString());
                 } else {

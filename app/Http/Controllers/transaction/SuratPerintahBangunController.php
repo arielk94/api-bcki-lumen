@@ -185,7 +185,7 @@ class SuratPerintahBangunController extends Controller
                     $originalName = $file->getClientOriginalName();
 
                     $filename = Str::random(40) . '.' . $extension;
-                    $path = 'fpis/spb';
+                    $path = 'bckis/spb';
 
                     // -- save file local
                     Storage::disk('public')->put("$path/$filename", file_get_contents($file));
@@ -326,7 +326,7 @@ class SuratPerintahBangunController extends Controller
                     $originalName = $file->getClientOriginalName();
 
                     $filename = Str::random(40) . '.' . $extension;
-                    $path = 'fpis/spb';
+                    $path = 'bckis/spb';
 
                     // -- save file local
                     Storage::disk('public')->put("$path/$filename", file_get_contents($file));

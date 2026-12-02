@@ -189,7 +189,7 @@ class RevisiSPRController extends Controller
             $originalName = $file->getClientOriginalName();
 
             $filename = Str::random(40) . '.' . $extension;
-            $path = 'fpis/rev-spr';
+            $path = 'bckis/rev-spr';
 
             // -- save file local
             Storage::disk('public')->put("$path/$filename", file_get_contents($file));

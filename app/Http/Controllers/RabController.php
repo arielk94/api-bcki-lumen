@@ -167,7 +167,7 @@ class RabController extends Controller
             $medium = Image::make($gambar)->encode('jpg', 75);
             $nameFinal = Str::random(40). '.jpg';
 
-            Storage::disk('public')->put('fpis/' . $nameFinal, $medium->__toString());
+            Storage::disk('public')->put('bckis/' . $nameFinal, $medium->__toString());
 
             DB::connection('sqlSrvBCKI')
             ->table('project_file')

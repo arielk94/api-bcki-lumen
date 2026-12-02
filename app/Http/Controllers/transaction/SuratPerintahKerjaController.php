@@ -261,7 +261,7 @@ class SuratPerintahKerjaController extends Controller
                         $base64Content = base64_decode($matches[2]);
                         $nama_file = Str::random(40) . '.' . $typeFile;
 
-                        $path = 'fpis/spk/' . $nama_file;
+                        $path = 'bckis/spk/' . $nama_file;
 
                         if (str_starts_with($mimeType, 'image/')) {
                             // Proses dengan Intervention Image
@@ -526,7 +526,7 @@ class SuratPerintahKerjaController extends Controller
                   $mimeType      = $matches[1];
                   $base64Content = base64_decode($matches[2]);
                   $nama_file     = Str::random(40) . '.' . $typeFile;
-                  $path          = 'fpis/spk/' . $nama_file;
+                  $path          = 'bckis/spk/' . $nama_file;
 
                   if (str_starts_with($mimeType, 'image/')) {
                     $image = Image::make($base64Content)->encode($typeFile, 100);
@@ -576,7 +576,7 @@ class SuratPerintahKerjaController extends Controller
                 } else {
                   // ==================== FILE LAMA (URL) ====================
                   // Ekstrak nama file dari URL, contoh:
-                  // "https://domain.com/storage/fpis/spk/namafile.pdf" → "namafile.pdf"
+                  // "https://domain.com/storage/bckis/spk/namafile.pdf" → "namafile.pdf"
                   $nama_file = basename(parse_url($file, PHP_URL_PATH));
                   $requestFileNames[] = $nama_file;
                 }

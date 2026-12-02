@@ -8,12 +8,12 @@ use Carbon\Carbon;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use App\Traits\MasterFPI;
+use App\Traits\MasterBCKI;
 
 class PurchaseRequestController extends Controller
 {
     
-    use MasterFPI;
+    use MasterBCKI;
 
     public function index(Request $request)
     {

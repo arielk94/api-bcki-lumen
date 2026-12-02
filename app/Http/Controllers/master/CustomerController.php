@@ -569,7 +569,7 @@ class CustomerController extends Controller
         $docId = $request->doc_id ?? '';
         $custId = $request->cust_id ?? '';
         $file = $request->file('doc_file');
-        $path = 'fpis/customer_doc';
+        $path = 'bckis/customer_doc';
 
         $extension = $file->getClientOriginalExtension();
         $originalName = $file->getClientOriginalName();

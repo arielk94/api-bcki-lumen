@@ -183,7 +183,7 @@ class OperationalProgressController extends Controller
                     $originalName = $file->getClientOriginalName();
 
                     $filename = Str::random(40) . '.' . $extension;
-                    $path = 'fpis/operational_progress';
+                    $path = 'bckis/operational_progress';
 
                     // -- save file local
                     Storage::disk('public')->put("$path/$filename", file_get_contents($file));

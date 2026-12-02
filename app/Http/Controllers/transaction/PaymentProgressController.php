@@ -167,7 +167,7 @@ class PaymentProgressController extends Controller
                     $originalName = $file->getClientOriginalName();
 
                     $filename = Str::random(40) . '.' . $extension;
-                    $path = 'fpis/payment_progress';
+                    $path = 'bckis/payment_progress';
 
                     // -- save file local
                     Storage::disk('public')->put("$path/$filename", file_get_contents($file));
@@ -296,7 +296,7 @@ class PaymentProgressController extends Controller
                     $extension = $file->getClientOriginalExtension();
                     $originalName = $file->getClientOriginalName();
                     $filename = Str::random(40) . '.' . $extension;
-                    $path = 'fpis/payment_progress';
+                    $path = 'bckis/payment_progress';
 
                     // -- save file local
                     Storage::disk('public')->put("$path/$filename", file_get_contents($file));

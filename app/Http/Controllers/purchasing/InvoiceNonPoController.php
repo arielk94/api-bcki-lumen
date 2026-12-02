@@ -8,7 +8,7 @@ use Carbon\Carbon;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use App\Traits\MasterFPI;
+use App\Traits\MasterBCKI;
 use App\Services\PerhitunganIncludeService;
 use Illuminate\Http\ResponseTrait;
 use App\Services\AccountingService;
@@ -16,7 +16,7 @@ use App\Traits\getFilterTrait;
 
 class InvoiceNonPoController extends Controller
 {
-    use MasterFPI, ResponseTrait, getFilterTrait;
+    use MasterBCKI, ResponseTrait, getFilterTrait;
 
     protected $ServiceInclude;
     protected $ServiceAccounting;

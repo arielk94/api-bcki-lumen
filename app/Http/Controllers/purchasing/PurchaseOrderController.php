@@ -8,13 +8,13 @@ use Carbon\Carbon;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use App\Traits\MasterFPI;
+use App\Traits\MasterBCKI;
 use App\Services\PerhitunganIncludeService;
 
 class PurchaseOrderController extends Controller
 {
     
-    use MasterFPI;
+    use MasterBCKI;
 
     protected $ServiceInclude;
 

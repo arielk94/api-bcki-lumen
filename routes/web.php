@@ -838,7 +838,7 @@ $router->group(['middleware' => 'check.auth'], function () use ($router) {
             $router->post('/getMaster', 'purchasing\PurchaseRequestController@getMaster');
             $router->post('/getEnvUser', 'purchasing\PurchaseRequestController@getEnvUser');
             $router->post('/getPrItem', 'purchasing\PurchaseRequestController@getPrItem');
-            $router->post('/getVendorFpi', 'purchasing\PurchaseRequestController@getVendorFpi');
+            $router->post('/getVendorBcki', 'master\masterController@getVendor');
             $router->post('/InsertPr', 'purchasing\PurchaseRequestController@InsertPr');
             $router->post('/deletePr', 'purchasing\PurchaseRequestController@deletePr');
             $router->post('/complitePr', 'purchasing\PurchaseRequestController@complitePr');
